@@ -7,6 +7,7 @@ import { getUser } from "@/lib/auth";
 import AppShell from "@/components/AppShell";
 import WelcomeSplash from "@/components/WelcomeSplash";
 import { cookies } from "next/headers";
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: "CineList — your movie diary",
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <AppShell footer={<Footer />}>{children}</AppShell>
         <UsernameGate needs={!!user && !user.username} />
         <WelcomeSplash initialShow={showSplash} />
+        <Analytics />
       </body>
     </html>
   );
